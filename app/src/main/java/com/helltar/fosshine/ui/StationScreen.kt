@@ -17,22 +17,28 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -61,6 +67,8 @@ fun StationScreen(viewModel: StationViewModel, onConnect: () -> Unit) {
     val error by viewModel.error.collectAsStateWithLifecycle()
     val running by viewModel.running.collectAsStateWithLifecycle()
 
+    var about by rememberSaveable { mutableStateOf(false) }
+
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(error) {
         error?.let {
@@ -85,7 +93,15 @@ fun StationScreen(viewModel: StationViewModel, onConnect: () -> Unit) {
             TopAppBar(
                 title = { Text(stringResource(modelTitle(serial))) },
                 // before the station connects the connect card tells the story; a port failure still shows
-                actions = { if (connected || link is StationServer.State.Failed) LinkBadge(link, stale) }
+                actions = {
+                    if (connected || link is StationServer.State.Failed) LinkBadge(link, stale)
+                    // on the station's screens the bar is the link's; there the about entry sits at the bottom
+                    if (!connected) {
+                        IconButton(onClick = { about = true }) {
+                            Icon(painterResource(R.drawable.ic_info), contentDescription = stringResource(R.string.about))
+                        }
+                    }
+                }
             )
         },
         snackbarHost = { SnackbarHost(snackbar) }
@@ -126,8 +142,16 @@ fun StationScreen(viewModel: StationViewModel, onConnect: () -> Unit) {
                     Text(stringResource(R.string.disconnect))
                 }
             }
+
+            if (connected) {
+                TextButton(onClick = { about = true }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    Text(stringResource(R.string.about))
+                }
+            }
         }
     }
+
+    if (about) AboutDialog(onDismiss = { about = false })
 }
 
 // the model only shows when the serial names it; without one the ranges are the F1800's, the name is not

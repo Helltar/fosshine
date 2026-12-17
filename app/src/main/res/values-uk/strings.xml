@@ -89,6 +89,14 @@
     <string name="battery_empty">Батарея розряджена, команди не надсилаються</string>
 
     <string name="disconnect">Відключитись</string>
+    <string name="about">Про застосунок</string>
+    <string name="about_version">Версія %1$s</string>
+    <string name="about_text">Керує станцією локально, через її власний Wi-Fi, без хмари й акаунта. Вільне програмне забезпечення під ліцензією GPL-3.0.</string>
+    <string name="about_trademark">Fossibot — торгова марка свого власника. Fosshine — незалежний проєкт, не пов\'язаний з ним і не схвалений ним.</string>
+    <string name="about_website">Сайт</string>
+    <string name="about_source">Вихідний код</string>
+    <string name="privacy_policy">Політика конфіденційності</string>
+    <string name="close">Закрити</string>
     <string name="channel_status">Стан станції</string>
     <string name="channel_alerts">Сповіщення станції</string>
     <string name="notif_waiting">Чекаю станцію</string>
