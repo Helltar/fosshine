@@ -1,0 +1,1 @@
+- An About window with the version, the website, the source code and the privacy policy
