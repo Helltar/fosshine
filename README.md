@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Helltar/fosshine/releases/latest"><b>Download the APK</b></a>
+  <a href="https://play.google.com/store/apps/details?id=com.helltar.fosshine"><img alt="Get it on Google Play" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" height="50"></a>
+  <a href="https://github.com/Helltar/fosshine/releases/latest"><img alt="Get it on GitHub" src="https://helltar.com/projects/fosshine/get-it-on-github.svg" height="50"></a>
 </p>
 
 <img src="https://helltar.com/projects/fosshine/screenshots/screenshot_overview.png" width="26%" align="left" alt="Battery, input and output power"><img src="https://helltar.com/projects/fosshine/screenshots/screenshot_controls.png" width="26%" align="left" alt="Outputs, light and charging settings"><img src="https://helltar.com/projects/fosshine/screenshots/screenshot_settings.png" width="26%" align="left" alt="Timers and device settings"><br clear="all">
