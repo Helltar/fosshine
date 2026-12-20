@@ -7,7 +7,7 @@
 <li>Switches for the AC, DC and USB outputs and the light (on, SOS, strobe)</li>
 <li>Charge power, charge ceiling and discharge floor, DC charging current, UPS or ECO mode</li>
 <li>Timers: screen off, station shutdown and each output's idle-off</li>
-<li>Screen brightness, key sound and output memory</li>
+<li>Screen brightness, button sound and output memory</li>
 <li>Stays connected while the app is closed, with the charge and power in a notification and an alert when the battery falls to 20 %</li>
 <li>English and Ukrainian</li>
 </ul>

@@ -5,25 +5,31 @@
 <h1 align="center">Fosshine</h1>
 
 <p align="center">
-  Control a <b>Fossibot F1800</b> power station from your phone, over its own Wi-Fi.<br>
-  No cloud, no account, no internet.
+  An open-source alternative to the Fossibot+ app for the <b>Fossibot F1800</b> power station.<br>
+  Works over the station's own Wi-Fi: no cloud, no account, no internet.
 </p>
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.helltar.fosshine"><img alt="Get it on Google Play" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" height="50"></a>
-  <a href="https://github.com/Helltar/fosshine/releases/latest"><img alt="Get it on GitHub" src="https://helltar.com/projects/fosshine/get-it-on-github.svg" height="50"></a>
+  <a href="https://github.com/Helltar/fosshine/releases/latest"><img alt="Get the APK from GitHub" src="https://helltar.com/projects/fosshine/badge-github-apk.svg" height="50"></a>
 </p>
 
-<img src="https://helltar.com/projects/fosshine/screenshots/screenshot_overview.png" width="26%" align="left" alt="Battery, input and output power"><img src="https://helltar.com/projects/fosshine/screenshots/screenshot_controls.png" width="26%" align="left" alt="Outputs, light and charging settings"><img src="https://helltar.com/projects/fosshine/screenshots/screenshot_settings.png" width="26%" align="left" alt="Timers and device settings"><br clear="all">
+<p align="center">
+  <img alt="Android 10 or later" src="https://img.shields.io/badge/Android%2010%20or%20later-100f0d?logo=android&logoColor=3DDC84" width="186">
+</p>
 
-An open-source alternative to the vendor's **Fossibot+** app. The name is FOSS plus "shine", said "fo-shine".
+<p align="center">
+  <img src="https://helltar.com/projects/fosshine/screenshots/main.png" width="30%" alt="Battery, input and output power, outputs and light">&nbsp;
+  <img src="https://helltar.com/projects/fosshine/screenshots/charging.png" width="30%" alt="Charging settings and auto-off timers">&nbsp;
+  <img src="https://helltar.com/projects/fosshine/screenshots/notification.png" width="30%" alt="The status notification with charge, power and time left">
+</p>
 
 ## Features
 
 - Charge, time left, battery temperature, input and output power
 - AC, DC and USB outputs, and the light
 - Charge power and limits, DC charging current, UPS or ECO mode
-- Timers, screen brightness, key sound, output memory
+- Timers, screen brightness, button sound, output memory
 - A status notification and a low-battery alert while the app is closed
 - English and Ukrainian
 
@@ -33,7 +39,7 @@ An open-source alternative to the vendor's **Fossibot+** app. The name is FOSS p
 2. Tap **Connect**, and pick `FOSS_…` if Android shows a list of networks.
 3. Wait: after power-on the station takes a minute or two, then the app connects by itself.
 
-The station lets in one phone at a time, so leave the offline mode of Fossibot+ first. Android 10 or later.
+The station lets in one phone at a time, so leave the offline mode of Fossibot+ first.
 
 The permissions are optional. Location is how Android lets an app read a Wi-Fi name, and the station's
 serial number is in it; nearby devices tells the app that the station is still starting up.
