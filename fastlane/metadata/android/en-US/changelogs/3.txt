@@ -1,0 +1,2 @@
+- Switching to ECO sets the discharge limit to 0%, and the limit can be changed in UPS mode only, as in Fossibot+ 1.0.27
+- No light control on the F3000, which Fossibot+ does not offer there either
