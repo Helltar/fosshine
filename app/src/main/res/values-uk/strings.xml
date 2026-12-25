@@ -52,6 +52,7 @@
     <string name="charge_power_limit">Потужність заряду</string>
     <string name="charge_upper_limit">Заряджати до</string>
     <string name="discharge_lower_limit">Розряджати до</string>
+    <string name="discharge_limit_eco">Змінюється лише в режимі UPS. Перехід на ECO скидає до 0%.</string>
     <string name="dc_charge_current">Струм DC-заряду</string>
     <string name="grid_charging_paused">Заряд від мережі призупинено розкладом станції до наступного вікна заряду. Розклад налаштовується в застосунку виробника.</string>
     <string name="mode">Режим</string>
@@ -86,6 +87,7 @@
     <string name="firmware">Прошивка (DC)</string>
 
     <string name="write_failed">Станція не прийняла команду</string>
+    <string name="eco_limit_failed">ECO увімкнено, але межа розряду не стала 0%. Перемкни на UPS і знову на ECO</string>
     <string name="battery_empty">Батарея розряджена, команди не надсилаються</string>
 
     <string name="disconnect">Відключитись</string>

@@ -60,6 +60,7 @@
     <string name="charge_power_limit">Charging power</string>
     <string name="charge_upper_limit">Charge up to</string>
     <string name="discharge_lower_limit">Discharge down to</string>
+    <string name="discharge_limit_eco">Can be changed in UPS mode only. Switching to ECO resets it to 0%.</string>
     <string name="dc_charge_current">DC charging current</string>
     <string name="grid_charging_paused">Grid charging is paused by the station\'s schedule until its next charge slot. The schedule is set in the vendor\'s app.</string>
     <string name="mode">Mode</string>
@@ -98,6 +99,7 @@
     <string name="bms" translatable="false">BMS</string>
 
     <string name="write_failed">The station did not take the command</string>
+    <string name="eco_limit_failed">ECO is on, but the discharge limit did not go to 0%. Switch to UPS and back to ECO</string>
     <string name="battery_empty">The battery is empty, commands are not sent</string>
 
     <string name="disconnect">Disconnect</string>

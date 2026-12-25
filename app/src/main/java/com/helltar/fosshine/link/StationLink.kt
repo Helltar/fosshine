@@ -96,11 +96,14 @@ class StationLink private constructor(private val context: Context) {
     }
 
     fun write(key: Int, value: Int) {
-        if (key in _pending.value) return
+        val writes = Writable.writesFor(key, value)
+        val keys = writes.map { it.first }.toSet()
+        if (keys.any { it in _pending.value }) return
 
         // the controls offer nothing else; this holds even if one of them is wrong
-        if (!Writable.allows(key, value, hotspot.serial.value)) {
-            Log.e(TAG, "refused write $key=$value: not a value the vendor's settings screen writes")
+        val ecoMode = server.telemetry.value?.ecoMode
+        if (!writes.all { (k, v) -> Writable.allows(k, v, hotspot.serial.value, ecoMode) }) {
+            Log.e(TAG, "refused write $key=$value: not a value the vendor's app writes")
             _error.value = context.getString(R.string.write_failed)
             return
         }
@@ -111,12 +114,15 @@ class StationLink private constructor(private val context: Context) {
             return
         }
 
-        _pending.update { it + key }
+        _pending.update { it + keys }
 
         scope.launch {
-            val ok = server.write(key, value)
-            _pending.update { it - key }
-            if (!ok) _error.value = context.getString(R.string.write_failed)
+            val failed = writes.firstOrNull { (k, v) -> !server.write(k, v) }
+            _pending.update { it - keys }
+            // the first write is the one asked for; past it, that one is in and only its follow-up is not
+            if (failed != null) {
+                _error.value = context.getString(if (failed == writes.first()) R.string.write_failed else R.string.eco_limit_failed)
+            }
         }
     }
 

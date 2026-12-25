@@ -47,6 +47,7 @@ import com.helltar.fosshine.R
 import com.helltar.fosshine.StationViewModel
 import com.helltar.fosshine.link.StationServer
 import com.helltar.fosshine.protocol.Model
+import com.helltar.fosshine.protocol.Writable
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
 
@@ -130,7 +131,7 @@ fun StationScreen(viewModel: StationViewModel, onConnect: () -> Unit) {
                 BatteryCard(t)
                 PowerRow(t)
                 OutputsCard(t, controls)
-                LightCard(t, controls)
+                if (Writable.hasLight(serial)) LightCard(t, controls)
                 ChargingCard(t, controls, serial)
                 TimersCard(t, controls)
                 DeviceCard(t, controls, serial, viewModel::setKeySound)

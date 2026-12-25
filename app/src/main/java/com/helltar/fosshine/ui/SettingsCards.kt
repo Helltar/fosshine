@@ -69,9 +69,13 @@ internal fun ChargingCard(t: Telemetry, c: Controls, serial: String?) {
         ValueSlider(stringResource(R.string.charge_upper_limit), "%", t.chargeUpperLimit, Writable.CHARGE_UPPER_LIMIT, 1, c.enabled(Reg.CHARGE_UPPER_LIMIT)) {
             c.write(Reg.CHARGE_UPPER_LIMIT, it)
         }
-        ValueSlider(stringResource(R.string.discharge_lower_limit), "%", t.dischargeLowerLimit, Writable.DISCHARGE_LOWER_LIMIT, 1, c.enabled(Reg.DISCHARGE_LOWER_LIMIT)) {
+        ValueSlider(
+            stringResource(R.string.discharge_lower_limit), "%", t.dischargeLowerLimit, Writable.DISCHARGE_LOWER_LIMIT, 1,
+            c.enabled(Reg.DISCHARGE_LOWER_LIMIT) && Writable.canPickDischargeLimit(t.ecoMode)
+        ) {
             c.write(Reg.DISCHARGE_LOWER_LIMIT, it)
         }
+        if (t.ecoMode == true) Text(stringResource(R.string.discharge_limit_eco), style = MaterialTheme.typography.bodySmall)
         if (Writable.hasDcChargeCurrent(serial)) {
             ValueSlider(stringResource(R.string.dc_charge_current), "A", t.dcChargeCurrent, Writable.DC_CHARGE_CURRENT, 1, c.enabled(Reg.DC_CHARGE_CURRENT)) {
                 c.write(Reg.DC_CHARGE_CURRENT, it)
@@ -82,7 +86,8 @@ internal fun ChargingCard(t: Telemetry, c: Controls, serial: String?) {
         Choice(
             listOf(stringResource(R.string.mode_ups), stringResource(R.string.mode_eco)),
             if (t.ecoMode == true) 1 else 0,
-            c.enabled(Reg.ECO_MODE)
+            // eco writes the discharge floor too, so it waits for one already on its way
+            c.enabled(Reg.ECO_MODE) && c.enabled(Reg.DISCHARGE_LOWER_LIMIT)
         ) { c.write(Reg.ECO_MODE, it) }
     }
 }
